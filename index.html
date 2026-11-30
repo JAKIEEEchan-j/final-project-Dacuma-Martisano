@@ -1,11 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Name</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect - Northern Bukidnon State College</title>
+  <!-- Relative path para mo-work sa local ug GitHub Pages -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+  <!-- Top Header Bar -->
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="school-brand">
+        <!-- I-update lang ang filename kung lahi ang imong gi-save sa assets/ folder -->
+        <img src="assets/nbsc-logo.png" alt="Northern Bukidnon State College Logo" class="nbsc-logo">
+        <div class="school-text">
+          <strong>Northern Bukidnon State College</strong>
+          <span>Academic Excellence. Service. Innovation.</span>
+        </div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="portal-name">Campus<span>Connect</span></span>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="pages/announcements.html">Announcements</a>
+      <a href="pages/events.html">Events</a>
+      <a href="pages/services.html">Services</a>
+      <a href="pages/directory.html">Directory</a>
+      <a href="pages/search.html">Search</a>
+    </nav>
+
+    <a href="app.html" class="login-btn">Login</a>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to <span>CampusConnect!</span></h1>
+        <p>Your one-stop portal for updates, services, and more at NBSC.</p>
+        <a href="pages/announcements.html" class="explore-btn">Explore More ></a>
+      </div>
+    </section>
+
+    <!-- 3-Column Dashboard Grid -->
+    <section class="dashboard-grid">
+      <!-- Column 1: Latest Announcements (US#1) -->
+      <article class="dash-card announcements-card">
+        <div class="card-header gold-header">
+          <h2>Latest Announcements</h2>
+          <a href="pages/announcements.html" class="view-all">View All →</a>
+        </div>
+        <!-- Diri i-render sa script.js ang top 5 announcements (AC1 & AC2) -->
+        <div id="announcements-list" class="announcements-list"></div>
+      </article>
+
+      <!-- Column 2: Upcoming Events -->
+      <article class="dash-card events-card">
+        <div class="card-header blue-header">
+          <h2>Upcoming Events</h2>
+          <a href="pages/events.html" class="view-all">View All →</a>
+        </div>
+        <div class="event-preview">
+          <div class="event-date-badge">
+            <span class="month">NOV</span>
+            <span class="day">27</span>
+          </div>
+          <div class="event-info">
+            <h3>NBSC Foundation Day</h3>
+            <p>8:00 AM - 5:00 PM</p>
+            <p>NBSC Gymnasium</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Column 3: Quick Links -->
+      <article class="dash-card quick-links-card">
+        <div class="card-header blue-header">
+          <h2>Quick Links</h2>
+        </div>
+        <div class="quick-links-grid">
+          <a href="pages/services.html" class="quick-link-box">Student Services</a>
+          <a href="pages/directory.html" class="quick-link-box">Office Directory</a>
+          <a href="pages/services.html" class="quick-link-box">Online Services</a>
+          <a href="pages/search.html" class="quick-link-box">CampusConnect FAQ</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Personnel Cards -->
+    <section class="personnel-grid">
+      <div class="personnel-card">
+        <h3>Teaching Personnel</h3>
+        <p>Empower. Educate. Inspire.</p>
+      </div>
+      <div class="personnel-card">
+        <h3>For Non-Teaching Personnel</h3>
+        <p>Together for a better NBSC.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para sa Announcement Full Details (US#1 - AC3) -->
+  <dialog id="announcement-modal" class="announcement-modal">
+    <div class="modal-top">
+      <span class="modal-label">Announcement Details</span>
+      <button type="button" id="close-modal-x" class="modal-x-btn" aria-label="Close modal">Close ×</button>
+    </div>
+    <h3 id="modal-title"></h3>
+    <p id="modal-date" class="modal-date"></p>
+    <div id="modal-details" class="modal-details"></div>
+    <div class="modal-actions">
+      <button type="button" id="close-modal" class="close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
