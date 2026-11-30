@@ -1,0 +1,423 @@
+/* Base Reset & Theme Variables */
+:root {
+  --nbsc-navy: #0f2c59;
+  --nbsc-blue: #1d4ed8;
+  --nbsc-gold: #eab308;
+  --nbsc-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --text-dark: #1e293b;
+  --text-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: var(--nbsc-bg);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* Top Header Bar */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dbe4f0;
+}
+
+.brand-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nbsc-logo {
+  width: 44px;
+  height: auto;
+  object-fit: contain;
+}
+
+.school-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.school-text strong {
+  color: var(--nbsc-navy);
+  font-size: 0.95rem;
+}
+
+.school-text span {
+  color: #3b5984;
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+.brand-divider {
+  width: 1.5px;
+  height: 30px;
+  background-color: #cbd5e1;
+}
+
+.portal-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--nbsc-navy);
+}
+
+.portal-name span {
+  color: var(--nbsc-blue);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--nbsc-navy);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+}
+
+.navbar a.active,
+.navbar a:hover {
+  background-color: var(--nbsc-blue);
+  color: #ffffff;
+}
+
+.login-btn {
+  text-decoration: none;
+  background-color: var(--nbsc-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+}
+
+/* Hero Banner nga naay Campus Background Image + Blue Overlay */
+.hero {
+  background-image:
+    linear-gradient(95deg, rgba(11, 37, 84, 0.9) 0%, rgba(15, 44, 89, 0.68) 55%, rgba(15, 44, 89, 0.35) 100%),
+    url("assets/campus-hero.png");
+  background-size: cover;
+  background-position: center;
+  background-color: var(--nbsc-navy); /* Fallback kung wala pa ang image */
+  color: #ffffff;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+
+.hero h1 span {
+  color: var(--nbsc-gold);
+}
+
+.hero p {
+  max-width: 480px;
+  font-size: 1rem;
+  color: #e2e8f0;
+  margin-bottom: 1.25rem;
+}
+
+.explore-btn {
+  display: inline-block;
+  text-decoration: none;
+  background-color: rgba(15, 44, 89, 0.85);
+  color: #ffffff;
+  border: 1.5px solid var(--nbsc-gold);
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* 3-Column Dashboard Layout (Mobile-first) */
+.dashboard-grid {
+  max-width: 1200px;
+  margin: -2.75rem auto 1.25rem;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1.35fr 1fr 1fr;
+  }
+}
+
+.dash-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 44, 89, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.card-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.gold-header {
+  background-color: #fef3c7;
+  color: var(--nbsc-navy);
+  border-bottom: 2px solid var(--nbsc-gold);
+}
+
+.blue-header {
+  background-color: var(--nbsc-navy);
+  color: #ffffff;
+}
+
+.view-all {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Latest Announcements List Items (US#1) */
+.announcements-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.announcement-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+
+.announcement-item:hover {
+  background-color: #f8fafc;
+}
+
+.announcement-main h3 {
+  font-size: 0.9rem;
+  color: var(--nbsc-navy);
+  margin-bottom: 0.2rem;
+}
+
+.announcement-main p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.announcement-date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Upcoming Events & Quick Links */
+.event-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+
+.event-date-badge {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  color: var(--nbsc-navy);
+}
+
+.event-date-badge .month {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.event-date-badge .day {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.event-info h3 {
+  font-size: 0.95rem;
+  color: var(--nbsc-navy);
+}
+
+.event-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  padding: 1rem;
+}
+
+.quick-link-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.9rem 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--nbsc-navy);
+}
+
+.quick-link-box:hover {
+  background-color: #eff6ff;
+  border-color: var(--nbsc-blue);
+}
+
+/* Personnel Cards */
+.personnel-grid {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .personnel-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.personnel-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 44, 89, 0.08);
+}
+
+.personnel-card h3 {
+  font-size: 0.95rem;
+  color: var(--nbsc-navy);
+}
+
+.personnel-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Announcement Details Modal (US#1 - AC3) */
+.announcement-modal {
+  border: none;
+  border-radius: 12px;
+  padding: 1.25rem;
+  max-width: 500px;
+  width: 92%;
+  margin: auto;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+}
+
+.announcement-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--nbsc-navy);
+}
+
+.modal-x-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.modal-details {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  background-color: var(--nbsc-navy);
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
