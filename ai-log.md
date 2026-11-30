@@ -41,10 +41,87 @@ EXAMPLE:
 Minimum of 5 meaningful AI logs.
 -->
 
-## Entry 1: [Date]
+## Entry 1: [November 30, 2026]
+- **User story:** #1 View Latest Announcements
+- **What I asked:**If i needed to create assets folder for my images and shared my project structure. 
+- **What the AI suggested:** Keeping assets at the project root.
+- **What I changed or rejected, and why:** I kkep my existing assets and pages structure at the root so images stay organized and load across pages.
+- **How I tested it:** AC1 passed (5 newest announcements displayed). AC2 passed (title, short description and date shown). AC3 failed(modal opened on click and closed).
+- **What I learned:** Relative paths keep image image folders organized across root and subfolder pages.
+
+
+## Entry 2: []
+- **User story:** #1 View Latest Announcements
+- **What I asked:** To start UI at homepage
+- **What the AI suggested:** Provided an initial index.html with header, navigations , dashboard container and a modal.
+- **What I changed or rejected, and why:** checked the markup against my UI mockup and waited for the css steps for the hero background image rather than adding inline styles.
+- **How I tested it:** AC1 passed(5 newest announcements rendered). AC2 passed(title, short description and date visible). AC3 passed(modal opened on click and closed).
+- **What I learned:** matching HTML IDs early makes DOM rendering and modal wiring straightforward.
+
+## Entry 3: []
+- **User story:** #1 View Latest Announcements
+- **What I asked:** The background image of campus-hero.
+- **What the AI suggested:** check for spelling if matches filenames.
+- **What I changed or rejected, and why:** Logo ai provided, so it matches NBSC logo.
+- **How I tested it:** AC1 passed(5 newest announcements rendered). AC2 passed(title, short description and date displayed). AC3 passed(modal opened on click and closed).
+- **What I learned:**
+
+
+## Entry 4: []
 - **User story:**
 - **What I asked:**
 - **What the AI suggested:**
 - **What I changed or rejected, and why:**
 - **How I tested it:**
 - **What I learned:**
+
+## Entry 5: []
+- **User story:**
+- **What I asked:**
+- **What the AI suggested:**
+- **What I changed or rejected, and why:**
+- **How I tested it:**
+- **What I learned:**
+
+
+## Entry 6: []
+- **User story:**
+- **What I asked:**
+- **What the AI suggested:**
+- **What I changed or rejected, and why:**
+- **How I tested it:**
+- **What I learned:**
+
+
+## Entry 7: []
+- **User story:**
+- **What I asked:**
+- **What the AI suggested:**
+- **What I changed or rejected, and why:**
+- **How I tested it:**
+- **What I learned:**
+
+## Entry 8: []
+- **User story:**
+- **What I asked:**
+- **What the AI suggested:**
+- **What I changed or rejected, and why:**
+- **How I tested it:**
+- **What I learned:**
+
+## Entry 9: []
+- **User story:**
+- **What I asked:**
+- **What the AI suggested:**
+- **What I changed or rejected, and why:**
+- **How I tested it:**
+- **What I learned:**
+
+## Entry 10: []
+- **User story:**
+- **What I asked:**
+- **What the AI suggested:**
+- **What I changed or rejected, and why:**
+- **How I tested it:**
+- **What I learned:**
+
