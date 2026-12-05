@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | CampusConnect NBSC</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../services.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="school-brand">
+        <img src="../assets/nbsc-logo.png" alt="Northern Bukidnon State College Logo" class="nbsc-logo">
+        <div class="school-text">
+          <strong>Northern Bukidnon State College</strong>
+          <span>Academic Excellence. Service. Innovation.</span>
+        </div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="portal-name">Campus<span>Connect</span></span>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html">Home</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="events.html">Events</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="search.html">Search</a>
+    </nav>
+
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="services-container">
+    <section class="services-banner" aria-labelledby="services-heading">
+      <div>
+        <h1 id="services-heading">Campus Services</h1>
+        <p>Access student services and online portals offered across NBSC.</p>
+      </div>
+    </section>
+
+    <div class="services-controls">
+      <div class="services-tabs" role="tablist" aria-label="Service categories">
+        <button type="button" class="services-tab active" data-tab="all">All Services</button>
+        <button type="button" class="services-tab" data-tab="student">Student Services</button>
+        <button type="button" class="services-tab" data-tab="online">Online Services</button>
+      </div>
+
+      <input
+        type="search"
+        id="services-search"
+        class="services-search"
+        placeholder="Search student or online services..."
+        aria-label="Search services"
+      >
+    </div>
+
+    <p id="services-count" class="services-count"></p>
+    <div id="services-list" class="services-grid"></div>
+  </main>
+
+  <!-- Modal para sa Service Requirements & Steps -->
+  <dialog id="service-modal" class="service-modal">
+    <div class="service-modal-top">
+      <span id="service-modal-badge" class="service-modal-label">Service Details</span>
+      <button type="button" id="close-service-modal-x" class="service-modal-x" aria-label="Close modal">Close ×</button>
+    </div>
+    <h3 id="service-modal-title"></h3>
+    <p id="service-modal-office" class="service-modal-office"></p>
+    <div id="service-modal-body" class="service-modal-body"></div>
+    <div class="service-modal-actions">
+      <button type="button" id="close-service-modal" class="service-close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <script src="../services.js"></script>
+</body>
+</html>

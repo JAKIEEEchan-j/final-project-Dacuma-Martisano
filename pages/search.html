@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect FAQ & Search | CampusConnect NBSC</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../announcements.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="school-brand">
+        <img src="../assets/nbsc-logo.png" alt="Northern Bukidnon State College Logo" class="nbsc-logo">
+        <div class="school-text">
+          <strong>Northern Bukidnon State College</strong>
+          <span>Academic Excellence. Service. Innovation.</span>
+        </div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="portal-name">Campus<span>Connect</span></span>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html">Home</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="events.html">Events</a>
+      <a href="services.html">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="search.html" class="active">Search</a>
+    </nav>
+
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="announcements-container">
+    <section class="announcements-feed" aria-labelledby="faq-search-heading">
+      <div class="announcements-header">
+        <h1 id="faq-search-heading">CampusConnect FAQ</h1>
+        <p style="color:#475569;margin-top:0.25rem;">
+          Find quick answers to common student questions and search campus updates.
+        </p>
+
+        <div class="announcements-controls" style="display:flex;flex-wrap:wrap;gap:0.65rem;margin:0.9rem 0 1.25rem;">
+          <input
+            type="search"
+            id="faq-search-input"
+            placeholder="Search FAQs or announcements (e.g., enrollment, SASAFAO, allowance)..."
+            aria-label="Search FAQs and announcements"
+            style="flex:1 1 240px;padding:0.55rem 0.8rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;"
+          >
+          <select
+            id="faq-category-filter"
+            aria-label="Filter FAQs by category"
+            style="padding:0.55rem 0.8rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;background:#fff;"
+          >
+            <option value="All">All Categories</option>
+            <option value="Students">Students</option>
+            <option value="Academics">Academics</option>
+            <option value="Health Services">Health Services</option>
+            <option value="Portal & Help">Portal & Help</option>
+          </select>
+          <button
+            type="button"
+            id="faq-clear-btn"
+            style="padding:0.55rem 0.9rem;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#1e293b;font-weight:600;cursor:pointer;"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;margin:0.5rem 0 0.75rem;">Frequently Asked Questions</h2>
+      <div id="faq-results-list" class="announcements-grid"></div>
+
+      <h2 style="font-size:1.1rem;margin:1.75rem 0 0.75rem;">Matching Announcements</h2>
+      <div id="faq-announcements-list" class="announcements-grid"></div>
+    </section>
+  </main>
+
+  <script src="../search.js"></script>
+</body>
+</html>

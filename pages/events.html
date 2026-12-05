@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Events | CampusConnect NBSC</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../events.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="school-brand">
+        <img src="../assets/nbsc-logo.png" alt="Northern Bukidnon State College Logo" class="nbsc-logo">
+        <div class="school-text">
+          <strong>Northern Bukidnon State College</strong>
+          <span>Academic Excellence. Service. Innovation.</span>
+        </div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="portal-name">Campus<span>Connect</span></span>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html">Home</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="services.html">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="search.html">Search</a>
+    </nav>
+
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="events-page">
+    <section class="events-banner" aria-labelledby="events-heading">
+      <div>
+        <h1 id="events-heading">Events</h1>
+        <p>Be part of our upcoming activities and programs at NBSC.</p>
+      </div>
+    </section>
+
+    <div class="events-toolbar">
+      <div class="events-search-box">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="events-search"
+          placeholder="Search events, venue, or organizer..."
+          aria-label="Search events"
+        >
+      </div>
+
+      <div class="events-pills" role="group" aria-label="Filter events by category">
+        <button type="button" class="events-pill active" data-category="All">All Events</button>
+        <button type="button" class="events-pill" data-category="Academic">Academic</button>
+        <button type="button" class="events-pill" data-category="Student Activities">Student Activities</button>
+        <button type="button" class="events-pill" data-category="College Events">College Events</button>
+      </div>
+    </div>
+
+    <div class="events-layout">
+      <section aria-label="Events list">
+        <p id="events-count" class="events-count"></p>
+        <div id="events-list" class="events-list"></div>
+      </section>
+
+      <aside class="events-sidebar" aria-label="Upcoming events and calendar">
+        <div class="events-side-card">
+          <div class="events-side-header">Upcoming Events</div>
+          <div id="upcoming-events-list" class="upcoming-mini-list"></div>
+        </div>
+
+        <div class="events-side-card">
+          <div class="events-side-header">Event Calendar</div>
+          <div class="cal-widget">
+            <div class="cal-nav">
+              <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Previous month"><</button>
+              <strong id="cal-month-label">December 2026</strong>
+              <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Next month">></button>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+            <p class="cal-note">Click highlighted dates to view event details.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="admin-event-section" class="admin-post-card" hidden>
+  <h2>Post New Campus Event</h2>
+  <form id="post-event-form">
+    <div class="form-grid">
+      <label>
+        Event Title
+        <input type="text" id="ev-title" required>
+      </label>
+      <label>
+        Category
+        <select id="ev-category" required>
+          <option value="Academic">Academic</option>
+          <option value="Student Activities">Student Activities</option>
+          <option value="College Events">College Events</option>
+        </select>
+      </label>
+      <label>
+        Date
+        <input type="date" id="ev-date" required>
+      </label>
+      <label>
+        Time
+        <input type="text" id="ev-time" placeholder="e.g., 8:00 AM – 5:00 PM" required>
+      </label>
+      <label>
+        Venue
+        <input type="text" id="ev-venue" required>
+      </label>
+      <label>
+        Status
+        <select id="ev-status">
+          <option value="Upcoming">Upcoming</option>
+          <option value="Featured">Featured</option>
+        </select>
+      </label>
+      <label class="full-width">
+        Organizer
+        <input type="text" id="ev-organizer" required>
+      </label>
+      <label class="full-width">
+        Details
+        <textarea id="ev-details" rows="3" required></textarea>
+      </label>
+    </div>
+    <p id="event-post-error" class="form-error" hidden></p>
+    <div class="form-actions">
+      <button type="submit" class="btn-publish">Publish Event</button>
+      <button type="button" id="event-admin-reset-btn" class="btn-secondary">Reset Defaults</button>
+      <button type="button" id="event-admin-logout-btn" class="btn-secondary">Logout</button>
+    </div>
+  </form>
+</section>
+  </main>
+
+  <div id="event-modal-backdrop" class="event-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div class="event-modal">
+      <div class="event-modal-header">
+        <h3 id="event-modal-title">Event Details</h3>
+        <button type="button" id="event-modal-close" class="event-modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="event-modal-body" class="event-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../events.js"></script>
+</body>
+</html>

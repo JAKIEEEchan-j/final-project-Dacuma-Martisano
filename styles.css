@@ -17,9 +17,16 @@
 
 body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-image:
+    linear-gradient(180deg, rgba(9, 28, 64, 0.84) 0%, rgba(15, 44, 89, 0.65) 50%, rgba(15, 44, 89, 0.55) 100%),
+    url("assets/campus-hero.png");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
   background-color: var(--nbsc-bg);
   color: var(--text-dark);
   line-height: 1.5;
+  min-height: 100vh;
 }
 
 /* Top Header Bar */
@@ -119,14 +126,14 @@ body {
 
 /* Hero Banner nga naay Campus Background Image + Blue Overlay */
 .hero {
-  background-image:
-    linear-gradient(95deg, rgba(11, 37, 84, 0.9) 0%, rgba(15, 44, 89, 0.68) 55%, rgba(15, 44, 89, 0.35) 100%),
-    url("assets/campus-hero.png");
-  background-size: cover;
-  background-position: center;
-  background-color: var(--nbsc-navy); /* Fallback kung wala pa ang image */
+  background: transparent;
   color: #ffffff;
   padding: 3rem 1.5rem 5rem;
+}
+
+.hero h1,
+.hero p {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
 .hero-content {
@@ -134,22 +141,8 @@ body {
   margin: 0 auto;
 }
 
-.hero h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 0.6rem;
-}
-
 .hero h1 span {
   color: var(--nbsc-gold);
-}
-
-.hero p {
-  max-width: 480px;
-  font-size: 1rem;
-  color: #e2e8f0;
-  margin-bottom: 1.25rem;
 }
 
 .explore-btn {
@@ -172,13 +165,17 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  align-items: start;
 }
 
 @media (min-width: 900px) {
   .dashboard-grid {
-    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 1rem;
   }
 }
+
+
 
 .dash-card {
   background-color: var(--card-bg);
@@ -262,6 +259,7 @@ body {
 /* Upcoming Events & Quick Links */
 .event-preview {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 0.9rem;
   padding: 1rem;
@@ -299,9 +297,17 @@ body {
 
 .quick-links-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.65rem;
-  padding: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+/* Para hindi mag-wrap sa maraming linya ang petsa sa kanan ng bawat announcement row */
+.announcement-item > span,
+.announcement-date {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
 }
 
 .quick-link-box {

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements | CampusConnect NBSC</title>
+  <!-- Relative paths gikan sa pages/ folder padulong sa root -->
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../announcements.css">
+</head>
+<body>
+  <!-- Top Header Bar (naka-sync sa index.html structure) -->
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="school-brand">
+        <img src="../assets/nbsc-logo.png" alt="Northern Bukidnon State College Logo" class="nbsc-logo">
+        <div class="school-text">
+          <strong>Northern Bukidnon State College</strong>
+          <span>Academic Excellence. Service. Innovation.</span>
+        </div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="portal-name">Campus<span>Connect</span></span>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html">Home</a>
+      <a href="announcements.html" class="active">Announcements</a>
+      <a href="events.html">Events</a>
+      <a href="services.html">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="search.html">Search</a>
+    </nav>
+
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="announcements-container">
+    <!-- Admin-Only Post New Announcement Card (hidden hangtod naka-login ang admin) -->
+    <section id="admin-post-section" class="admin-post-card" hidden>
+      <div class="ann-composer-header">
+        <div class="ann-composer-brand">
+          <div class="ann-megaphone-badge" aria-hidden="true">📢</div>
+          <div>
+            <h2>Post New Announcement</h2>
+            <p>NBSC Admin Controls • Share important updates with the community</p>
+          </div>
+        </div>
+        <div class="ann-composer-top-actions">
+          <button type="button" id="admin-reset-btn" class="ann-btn-reset">↻ Reset Defaults</button>
+          <button type="button" id="admin-logout-btn" class="btn-logout-nbsc">Logout</button>
+        </div>
+      </div>
+
+      <form id="post-announcement-form" class="announcement-form ann-composer-body" novalidate>
+        <p id="post-error" class="form-error" role="alert" hidden></p>
+
+        <div class="ann-top-row">
+          <div class="form-group ann-field ann-title-field">
+            <label for="ann-title">Announcement Title <em class="ann-req">*</em></label>
+            <div class="ann-input-wrap">
+              <input
+                type="text"
+                id="ann-title"
+                name="title"
+                maxlength="100"
+                placeholder="e.g., Midterm Examination Schedule"
+                required
+              >
+              <span id="ann-title-count" class="ann-char-count">0/100</span>
+            </div>
+          </div>
+
+          <div class="form-group ann-field">
+            <label for="ann-category">Category <em class="ann-req">*</em></label>
+            <select id="ann-category" name="category" required>
+              <option value="">-- Select Category --</option>
+              <option value="Academics">Academics</option>
+              <option value="Students">Students</option>
+              <option value="Health Services">Health Services</option>
+            </select>
+          </div>
+
+          <!-- Mo-appear lang ni inig pili og Category nga naay offices -->
+          <div id="office-group" class="form-group ann-field" hidden>
+            <label for="ann-office">Office <em class="ann-req">*</em></label>
+            <select id="ann-office" name="office">
+              <option value="">-- Select Office --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group ann-details-block">
+          <label for="ann-body" class="ann-details-label">Details <em class="ann-req">*</em></label>
+          <div class="ann-editor-shell">
+            <textarea
+              id="ann-body"
+              name="body"
+              class="ann-details-textarea"
+              placeholder="Write the full announcement details here..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="ann-composer-footer">
+          <span class="ann-footer-note">Make sure your announcement is clear and accurate before publishing.</span>
+          <button type="submit" class="btn-primary-nbsc ann-btn-publish">➤ Publish Announcement</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Header Banner (walay background image override) -->
+    <section class="announcements-banner" aria-labelledby="announcements-heading">
+      <div>
+        <h1 id="announcements-heading">Announcements</h1>
+        <p>Stay updated with the latest news, advisories, and important announcements from NBSC.</p>
+      </div>
+    </section>
+
+    <!-- Search & Category Controls -->
+    <div class="announcements-controls">
+      <div class="ann-search-box">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="ann-search"
+          placeholder="Search title, office, or details..."
+          aria-label="Search announcements"
+        >
+      </div>
+
+      <select id="ann-category-filter" class="ann-category-select" aria-label="Filter by category">
+        <option value="All">All Categories</option>
+        <option value="Academics">Academics</option>
+        <option value="Students">Students</option>
+        <option value="Health Services">Health Services</option>
+      </select>
+    </div>
+
+    <!-- Two-Column Feed + Right Sidebar Layout -->
+    <div class="announcements-layout">
+      <section class="announcements-feed" aria-label="Announcements list">
+        <p id="ann-count" class="ann-count"></p>
+        <div id="announcements-list" class="announcements-grid"></div>
+      </section>
+
+      <aside class="announcements-sidebar" aria-label="Filter and updates sidebar">
+        <div class="ann-side-card">
+          <div class="ann-side-header">Filter Announcements</div>
+          <div class="ann-sidebar-filters">
+            <button type="button" class="ann-sidebar-btn active" data-category="All">All Announcements</button>
+            <button type="button" class="ann-sidebar-btn" data-category="Academics">Academics</button>
+            <button type="button" class="ann-sidebar-btn" data-category="Students">Students</button>
+            <button type="button" class="ann-sidebar-btn" data-category="Health Services">Health Services</button>
+          </div>
+        </div>
+
+        <div class="ann-side-card">
+          <div class="ann-side-header">Subscribe for Updates</div>
+          <div class="ann-subscribe-box">
+            <p>Get the latest campus announcements directly to your email.</p>
+            <form id="ann-subscribe-form" class="ann-subscribe-form">
+              <input type="email" id="ann-subscribe-email" placeholder="yourname@nbsc.edu.ph" required>
+              <button type="submit">Subscribe</button>
+            </form>
+            <div id="ann-subscribe-status" class="ann-subscribe-status"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../announcements.js"></script>
+</body>
+</html>

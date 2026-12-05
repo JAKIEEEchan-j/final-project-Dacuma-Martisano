@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Directory | CampusConnect NBSC</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../directory.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="school-brand">
+        <img src="../assets/nbsc-logo.png" alt="Northern Bukidnon State College Logo" class="nbsc-logo">
+        <div class="school-text">
+          <strong>Northern Bukidnon State College</strong>
+          <span>Academic Excellence. Service. Innovation.</span>
+        </div>
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="portal-name">Campus<span>Connect</span></span>
+    </div>
+
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html">Home</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="events.html">Events</a>
+      <a href="services.html">Services</a>
+      <a href="directory.html" class="active">Directory</a>
+      <a href="search.html">Search</a>
+    </nav>
+
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="dir-page">
+    <div class="dir-toolbar">
+      <div class="dir-search-box">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="directory-search"
+          placeholder="Search office, service, or keyword..."
+          aria-label="Search office, service, or keyword"
+        >
+      </div>
+
+      <div class="dir-pills" role="group" aria-label="Filter offices by category">
+        <button type="button" class="dir-pill active" data-category="All">All Offices</button>
+        <button type="button" class="dir-pill" data-category="Administration">Administration</button>
+        <button type="button" class="dir-pill" data-category="Academics">Academic</button>
+        <button type="button" class="dir-pill" data-category="Students">Student Services</button>
+        <button type="button" class="dir-pill" data-category="Other Services">Other Services</button>
+      </div>
+    </div>
+
+    <div class="dir-layout">
+      <section aria-labelledby="directory-results-heading">
+        <h1 id="directory-results-heading" style="position:absolute;left:-9999px;">Campus Office Directory</h1>
+        <p id="directory-count" class="dir-count"></p>
+        <div id="directory-list" class="dir-grid"></div>
+      </section>
+
+      <aside class="dir-sidebar" aria-label="Contact Information">
+        <h2>Contact Information</h2>
+
+        <div class="dir-sidebar-item">
+          <strong>NBSC Campus Directory</strong>
+          Northern Bukidnon State College, Kihare, Tankulan, Manolo Fortich, Bukidnon, Philippines
+        </div>
+
+        <div class="dir-sidebar-item">
+          <strong>Trunkline / Phone</strong>
+          (088) 813-0126
+        </div>
+
+        <div class="dir-sidebar-item">
+          <strong>General Email</strong>
+        nbscadmin@nbsc.edu.ph
+        </div>
+
+        <div class="dir-hours-box">
+          <h3>School Hours</h3>
+          <div class="dir-hours-row">
+            <span>Monday – Friday</span>
+            <span>8:00 AM – 5:00 PM</span>
+          </div>
+          <div class="dir-hours-row">
+            <span>Saturday</span>
+            <span>By Appointment / Event</span>
+          </div>
+        </div>
+
+        <div class="dir-sidebar-note">
+          For more information, visit the office directly or click <strong>View Details →</strong> on any office card.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="dir-modal-backdrop" class="dir-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dir-modal-title">
+    <div class="dir-modal">
+      <div class="dir-modal-header">
+        <h3 id="dir-modal-title">Office Details</h3>
+        <button type="button" id="dir-modal-close" class="dir-modal-close" aria-label="Close details">×</button>
+      </div>
+      <div id="dir-modal-body" class="dir-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../directory.js"></script>
+</body>
+</html>

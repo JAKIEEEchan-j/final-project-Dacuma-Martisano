@@ -6,6 +6,7 @@
   <title>CampusConnect - Northern Bukidnon State College</title>
   <!-- Relative path para mo-work sa local ug GitHub Pages -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="announcements.css">
 </head>
 <body>
   <!-- Top Header Bar -->
@@ -30,9 +31,8 @@
       <a href="pages/services.html">Services</a>
       <a href="pages/directory.html">Directory</a>
       <a href="pages/search.html">Search</a>
+      <a href="pages/login.html" class="nav-login-btn">Login</a>
     </nav>
-
-    <a href="app.html" class="login-btn">Login</a>
   </header>
 
   <main>
@@ -41,39 +41,29 @@
       <div class="hero-content">
         <h1>Welcome to <span>CampusConnect!</span></h1>
         <p>Your one-stop portal for updates, services, and more at NBSC.</p>
-        <a href="pages/announcements.html" class="explore-btn">Explore More ></a>
+        <a href="pages/announcements.html" class="explore-btn">Explore More &gt;</a>
       </div>
     </section>
 
     <!-- 3-Column Dashboard Grid -->
     <section class="dashboard-grid">
-      <!-- Column 1: Latest Announcements (US#1) -->
+      <!-- Column 1: Latest Announcements -->
       <article class="dash-card announcements-card">
         <div class="card-header gold-header">
           <h2>Latest Announcements</h2>
-          <a href="pages/announcements.html" class="view-all">View All →</a>
+          <a href="pages/announcements.html" class="view-all">View All &rarr;</a>
         </div>
-        <!-- Diri i-render sa script.js ang top 5 announcements (AC1 & AC2) -->
+        <!-- Diri i-render ang top 5 announcements gikan sa localStorage -->
         <div id="announcements-list" class="announcements-list"></div>
       </article>
 
-      <!-- Column 2: Upcoming Events -->
+     <!-- Column 2: Upcoming Events -->
       <article class="dash-card events-card">
         <div class="card-header blue-header">
           <h2>Upcoming Events</h2>
           <a href="pages/events.html" class="view-all">View All →</a>
         </div>
-        <div class="event-preview">
-          <div class="event-date-badge">
-            <span class="month">NOV</span>
-            <span class="day">27</span>
-          </div>
-          <div class="event-info">
-            <h3>NBSC Foundation Day</h3>
-            <p>8:00 AM - 5:00 PM</p>
-            <p>NBSC Gymnasium</p>
-          </div>
-        </div>
+        <div id="home-events-list" class="event-preview"></div>
       </article>
 
       <!-- Column 3: Quick Links -->
@@ -81,12 +71,12 @@
         <div class="card-header blue-header">
           <h2>Quick Links</h2>
         </div>
-        <div class="quick-links-grid">
-          <a href="pages/services.html" class="quick-link-box">Student Services</a>
-          <a href="pages/directory.html" class="quick-link-box">Office Directory</a>
-          <a href="pages/services.html" class="quick-link-box">Online Services</a>
-          <a href="pages/search.html" class="quick-link-box">CampusConnect FAQ</a>
-        </div>
+       <div class="quick-links-grid">
+  <a href="pages/services.html?tab=student" class="quick-link-box">Student Services</a>
+  <a href="pages/directory.html" class="quick-link-box">Office Directory</a>
+  <a href="pages/services.html?tab=online" class="quick-link-box">Online Services</a>
+  <a href="pages/search.html" class="quick-link-box">CampusConnect FAQ</a>
+</div>
       </article>
     </section>
 
@@ -103,11 +93,11 @@
     </section>
   </main>
 
-  <!-- Modal para sa Announcement Full Details (US#1 - AC3) -->
+  <!-- Modal para sa Announcement Full Details -->
   <dialog id="announcement-modal" class="announcement-modal">
     <div class="modal-top">
       <span class="modal-label">Announcement Details</span>
-      <button type="button" id="close-modal-x" class="modal-x-btn" aria-label="Close modal">Close ×</button>
+      <button type="button" id="close-modal-x" class="modal-x-btn" aria-label="Close modal">Close &times;</button>
     </div>
     <h3 id="modal-title"></h3>
     <p id="modal-date" class="modal-date"></p>
@@ -117,6 +107,8 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+ <script src="announcements.js"></script>
+  <script src="events.js"></script>
+  
 </body>
 </html>

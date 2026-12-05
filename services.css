@@ -1,0 +1,246 @@
+.services-container {
+  max-width: 1200px;
+  margin: 1.75rem auto 3rem;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.services-banner {
+  background-color: rgba(11, 37, 84, 0.88);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1.15rem 1.4rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.services-banner h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.services-banner p {
+  margin: 0.25rem 0 0;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+.services-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.services-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.services-tab {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.services-tab.active {
+  background-color: #0b2554;
+  border-color: #0b2554;
+  color: #ffffff;
+}
+
+.services-search {
+  min-width: 240px;
+  flex: 1 1 260px;
+  max-width: 360px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.services-count {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(15, 23, 42, 0.65);
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.service-card {
+  background-color: #ffffff;
+  border-left: 5px solid #0b2554;
+  border-radius: 10px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.service-badge {
+  align-self: flex-start;
+  background-color: #e0e7ff;
+  color: #0b2554;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.service-card h3 {
+  margin: 0.1rem 0 0;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.service-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.service-card-footer {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.service-office {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.service-action-btn {
+  align-self: flex-start;
+  background-color: #0b2554;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.service-action-btn:hover {
+  background-color: #153b7d;
+}
+
+/* Service Requirements Modal */
+.service-modal {
+  width: min(520px, 92vw);
+  border: none;
+  border-radius: 14px;
+  padding: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+}
+
+.service-modal::backdrop {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.service-modal-top {
+  background-color: #0b2554;
+  color: #ffffff;
+  padding: 0.85rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-modal-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.service-modal-x {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.service-modal h3 {
+  margin: 1.1rem 1.25rem 0.25rem;
+  font-size: 1.18rem;
+  color: #0b2554;
+}
+
+.service-modal-office {
+  margin: 0 1.25rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.service-modal-body {
+  padding: 0 1.25rem 1rem;
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.service-modal-body h4 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.service-modal-body ul,
+.service-modal-body ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.service-modal-actions {
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.service-close-btn {
+  background-color: #0b2554;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
